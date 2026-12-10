@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "owner": "smarudya",
+  "thesis": "Pack A shows one cloud service built, shipped, provisioned, observed and extended with AI on Azure. Pack B takes the same service baseline into institutional territory, where the questions are who may call it, whose data it is, whether money moves exactly once, where data is stored, and how many teams can ship the same way.",
+  "read60": [
+    {
+      "title": "What this is",
+      "body": "Ten public .NET 8 and Azure labs by one engineer. Each README states what the lab proves and what it deliberately leaves out."
+    },
+    {
+      "title": "How it fits",
+      "body": "Pack A is one service's lifecycle on Azure: build, ship, provision, operate, augment. Pack B adds the concerns institutions are judged on: identity, tenancy, money movement, data residency and a paved road for teams."
+    },
+    {
+      "title": "Where to start",
+      "body": "Cloud engineering roles: open azure-orders-microservice, then iac-azure-bicep-terraform. Banks, payments and regulated platforms: open event-payments-saga, then gdpr-data-residency-lab."
+    }
+  ],
+  "packs": [
+    {
+      "id": "A",
+      "label": "Pack A",
+      "name": "Cloud delivery",
+      "brief": "Cloud Software Engineer brief · ref 48802",
+      "thesis": "Built against a Deloitte Cloud Software Engineer brief: code, container, infrastructure, telemetry and an AI feature for one service, in the order a delivery team meets them."
+    },
+    {
+      "id": "B",
+      "label": "Pack B",
+      "name": "Institutional platforms",
+      "brief": "Banks · payments · public sector · regulated SaaS",
+      "thesis": "The controls institutional reviewers ask about first: delegated identity, tenant isolation, exactly-once money movement, data residency, and a golden path that makes the baseline the default."
+    }
+  ],
+  "tags": [
+    { "id": "identity", "label": "Identity" },
+    { "id": "payments", "label": "Payments" },
+    { "id": "iac", "label": "IaC" },
+    { "id": "k8s", "label": "Kubernetes" },
+    { "id": "gdpr", "label": "GDPR" },
+    { "id": "observability", "label": "Observability" },
+    { "id": "ai", "label": "AI" },
+    { "id": "platform", "label": "Platform" },
+    { "id": "microservices", "label": "Microservices" },
+    { "id": "saas", "label": "SaaS" }
+  ],
+  "projects": [
+    {
+      "repo": "azure-orders-microservice",
+      "title": "Azure Orders Microservice",
+      "pack": "A",
+      "stage": "Build",
+      "valueProp": "Orders API on Azure PaaS with a transactional outbox, so no order event is lost between the database commit and Service Bus.",
+      "signal": "Transactional outbox, RFC 7807 problem details, validated correlation IDs, security headers and a liveness/readiness split: the API baseline a reviewer checks first.",
+      "tags": ["microservices"],
+      "stack": [".NET 8", "ASP.NET Core", "Azure Service Bus", "Docker", "GitHub Actions"]
+    },
+    {
+      "repo": "dotnet-aci-k8s-lab",
+      "title": "Containers & Kubernetes Lab",
+      "pack": "A",
+      "stage": "Ship",
+      "valueProp": "A hardened ASP.NET Core container taken from Docker Compose to Kubernetes, with probes that test real dependencies.",
+      "signal": "Readiness that checks the cache, not just the process. HPA, PodDisruptionBudget and NetworkPolicy: runtime contracts, not just a Dockerfile.",
+      "tags": ["k8s"],
+      "stack": [".NET 8", "Docker", "Kubernetes", "kind", "Redis"]
+    },
+    {
+      "repo": "iac-azure-bicep-terraform",
+      "title": "Azure IaC: Bicep + Terraform",
+      "pack": "A",
+      "stage": "Provision",
+      "valueProp": "The same Azure workload slice in Bicep and in Terraform: App Service, Key Vault, Application Insights and Log Analytics.",
+      "signal": "Managed identity and Key Vault RBAC instead of stored credentials, environment-sized SKUs, naming and cost-tag conventions, mock-provider tests.",
+      "tags": ["iac"],
+      "stack": ["Bicep", "Terraform", "App Service", "Key Vault", "Application Insights"]
+    },
+    {
+      "repo": "cloud-observability-demo",
+      "title": "Cloud Observability Demo",
+      "pack": "A",
+      "stage": "Operate",
+      "valueProp": "Health checks, OpenTelemetry and KQL that turn a running service into SLOs and an incident runbook.",
+      "signal": "SLIs and SLOs with burn-rate alerts plus a written incident runbook: evidence of run ownership, not dashboards for show.",
+      "tags": ["observability"],
+      "stack": [".NET 8", "OpenTelemetry", "Application Insights", "KQL"]
+    },
+    {
+      "repo": "ai-assist-api-azure",
+      "title": "AI Assist API on Azure",
+      "pack": "A",
+      "stage": "Augment",
+      "valueProp": "A small Azure OpenAI assist API with per-client rate limits, request size limits and a mock provider for keyless local runs.",
+      "signal": "Treats the model as a cost- and abuse-bounded dependency: quotas, size limits, no prompt persistence, and a written path to Entra ID and managed identity.",
+      "tags": ["ai"],
+      "stack": [".NET 8", "Azure OpenAI", "Rate limiting"]
+    },
+    {
+      "repo": "entra-oidc-secure-api",
+      "title": "Entra ID Secure API",
+      "pack": "B",
+      "stage": "Identity",
+      "valueProp": "The orders API as an OIDC resource server, with delegated access through Microsoft Entra ID.",
+      "signal": "Exact-scope authorization policies and JWKS validation. Runs locally without a tenant and switches to a real Entra tenant by configuration.",
+      "tags": ["identity"],
+      "stack": [".NET 8", "Microsoft Entra ID", "OIDC", "JWT / JWKS"]
+    },
+    {
+      "repo": "multi-tenant-saas-dotnet",
+      "title": "Multi-tenant SaaS Isolation",
+      "pack": "B",
+      "stage": "Tenancy",
+      "valueProp": "Tenant isolation for an ASP.NET Core SaaS: tenant-scoped data, per-plan rate limits and a subscription stub.",
+      "signal": "A canonical tenant ID drives both data scope and quotas (Free 60, Pro 600 req/min), so one tenant's burst cannot starve another. The README lists what is not built.",
+      "tags": ["saas"],
+      "stack": [".NET 8", "ASP.NET Core", "Rate limiting", "GitHub Actions"]
+    },
+    {
+      "repo": "event-payments-saga",
+      "title": "Event Payments Saga",
+      "pack": "B",
+      "stage": "Money movement",
+      "valueProp": "Payments with idempotency keys, a guarded state machine, saga compensation and an append-only audit log.",
+      "signal": "Idempotency-Key replay, outbox at-least-once events, void-on-capture-failure compensation, a reconciliation flag and optimistic concurrency: the failure modes auditors ask about.",
+      "tags": ["payments"],
+      "stack": [".NET 8", "ASP.NET Core", "Saga", "Outbox"]
+    },
+    {
+      "repo": "gdpr-data-residency-lab",
+      "title": "GDPR Data Residency Lab",
+      "pack": "B",
+      "stage": "Residency",
+      "valueProp": "Fail-closed data residency guardrails and PII log redaction, mapped to GDPR and Australia's Privacy Act.",
+      "signal": "Strict mode refuses out-of-region writes. Each behaviour is tied to a specific anchor (GDPR Chapter V, Art. 5, Art. 32; APP 8) and says which decision stays with the legal team.",
+      "tags": ["gdpr"],
+      "stack": [".NET 8", "C# library", "Sample host"]
+    },
+    {
+      "repo": "platform-golden-path",
+      "title": "Platform Golden Path",
+      "pack": "B",
+      "stage": "Platform",
+      "valueProp": "A forkable golden path: .NET service template, baseline tests, a Bicep stub, ADRs and CODEOWNERS in one repo.",
+      "signal": "CI fails when the template drifts from the service baseline. Owner and cost-centre tags are mandatory, and decisions are recorded as ADRs: a paved road, not a wiki page.",
+      "tags": ["platform", "iac"],
+      "stack": [".NET 8", "Bicep", "GitHub Actions", "ADRs", "CODEOWNERS"]
+    }
+  ],
+  "threads": [
+    {
+      "label": "Orders API",
+      "from": "azure-orders-microservice",
+      "to": "entra-oidc-secure-api",
+      "note": "The same orders domain, exposed again as an Entra ID resource server with exact-scope policies."
+    },
+    {
+      "label": "Transactional outbox",
+      "from": "azure-orders-microservice",
+      "to": "event-payments-saga",
+      "note": "The outbox goes from publishing order events to driving a payment saga with compensation and audit."
+    },
+    {
+      "label": "Infrastructure as code",
+      "from": "iac-azure-bicep-terraform",
+      "to": "platform-golden-path",
+      "note": "Hand-written Bicep becomes a team template stub with mandatory owner and cost-centre tags."
+    },
+    {
+      "label": "Service baseline",
+      "from": "cloud-observability-demo",
+      "to": "platform-golden-path",
+      "note": "Health, readiness and correlation IDs stop being per-repo habits and become a baseline that CI enforces."
+    }
+  ]
+}
